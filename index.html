@@ -10,8 +10,8 @@
     />
     <title>Streetbusters — Municipal Public Works</title>
     <link rel="icon" href="/assets/streetbusters-A67i-xRf.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/assets/index-C_410cLN.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-O7BOi8Ss.css">
+    <script type="module" crossorigin src="/assets/index-DI8tJ1-U.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dwtk_rHc.css">
   </head>
   <body>
     <canvas
@@ -142,9 +142,21 @@
               <span><strong>Short shift</strong><small>Accelerated waves</small></span>
               <svg aria-hidden="true"><use href="#arrow" /></svg>
             </button>
+            <button
+              type="button"
+              class="dispatch-button secondary challenge-button"
+              id="start-bonglandia"
+              disabled
+            >
+              <span>
+                <strong>Bonglandia challenge</strong>
+                <small id="bonglandia-status">Locked · Finish all 10 waves</small>
+              </span>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
           </div>
           <p id="desktop-note" class="desktop-note" hidden>
-            To start a shift, open Streetbusters on a device with a keyboard and mouse.
+            To play, open Streetbusters on a device with a keyboard and mouse.
           </p>
 
           <section class="controls" aria-label="Keyboard and mouse controls">
@@ -172,7 +184,7 @@
               </div>
               <div>
                 <dt><kbd>E</kbd></dt>
-                <dd>Interact</dd>
+                <dd>Refill / interact</dd>
               </div>
               <div>
                 <dt><kbd>1–4</kbd></dt>
@@ -193,6 +205,7 @@
             <button type="button" class="text-button" id="open-settings">Settings</button>
             <span>Best score <strong id="menu-best">0</strong></span>
           </footer>
+          <p id="menu-distinction" class="commendation" hidden></p>
         </div>
 
         <div class="survey-frame" aria-hidden="true"></div>
@@ -270,6 +283,10 @@
           </p>
           <div class="bulletins">
             <p id="warning" class="warning" role="status" hidden></p>
+            <div id="policy-notice" class="notice policy-notice" role="status" hidden>
+              <strong>Municipal bulletin</strong>
+              <p id="policy-text"></p>
+            </div>
             <div id="notice" class="notice" role="status" hidden>
               <strong id="notice-speaker"></strong>
               <p id="notice-text"></p>
@@ -306,6 +323,11 @@
                 >Reduce shake and flashes</span
               ></label
             >
+            <label class="motion-row"
+              ><input id="subtitles" name="subtitles" type="checkbox" checked /><span
+                >Show ambient dialogue subtitles</span
+              ></label
+            >
           </div>
           <div class="sheet-actions">
             <button type="button" id="settings-back" class="primary">Back to dispatch</button>
@@ -329,6 +351,11 @@
             <svg aria-hidden="true"><use href="#anthropipe-mark" /></svg>
             <strong>Hose-net 4.5</strong><span>Anthropipe field model</span>
           </div>
+          <div class="reply">
+            <strong>Shift forecast</strong>
+            <p id="clanker-forecast"></p>
+          </div>
+          <p id="clanker-grant" class="sheet-caption" role="status" hidden></p>
           <div
             id="questions"
             class="questions"
@@ -361,6 +388,18 @@
         <section id="stamp" class="stamp-screen" aria-labelledby="stamp-title" hidden>
           <h2 id="stamp-title" class="stamp" tabindex="-1">REZONED</h2>
           <p class="stamp-caption">Work order closed. Vacate the district.</p>
+        </section>
+
+        <section
+          id="evacuation"
+          class="evacuation-screen"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="evacuation-title"
+          hidden
+        >
+          <h2 id="evacuation-title" tabindex="-1">Emergency evacuation</h2>
+          <button type="button" id="evacuation-restart" class="primary">Restart shift</button>
         </section>
 
         <section
@@ -425,9 +464,13 @@
               </dl>
             </div>
           </div>
+          <p id="summary-distinction" class="commendation"></p>
           <div class="sheet-actions">
             <button type="button" id="summary-restart" class="primary">Restart shift</button>
             <button type="button" id="summary-menu" class="secondary">Main menu</button>
+            <a id="summary-bonglandia" class="secondary" href="?bonglandia=1" hidden
+              >Bonglandia challenge</a
+            >
           </div>
         </section>
       </div>
