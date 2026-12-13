@@ -10,8 +10,8 @@
     />
     <title>Streetbusters | Municipal Public Works</title>
     <link rel="icon" href="/assets/streetbusters-A67i-xRf.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/assets/index-ipkqGAh-.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-oQO9Gwad.css">
+    <script type="module" crossorigin src="/assets/index-ChVLAr9t.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BzI3ns2I.css">
   </head>
   <body>
     <canvas id="street" tabindex="-1" aria-label="Streetbusters district"></canvas>
@@ -361,6 +361,10 @@
             </svg>
             Fitting Bench
           </button>
+          <button type="button" id="repair-mech" disabled hidden>
+            <strong>Repair</strong>
+            <small id="repair-mech-quote"></small>
+          </button>
           <span id="pulse-status" class="sr-only"></span>
           <div id="dashboard-switch-home">
             <button type="button" class="field-loadout" id="swap-nozzle" aria-keyshortcuts="Q">
@@ -389,6 +393,15 @@
         </section>
       </section>
 
+      <template id="mech-service">
+        <div class="mech-service">
+          <div class="mech-service-readout">
+            <strong>Mech repairs</strong>
+            <p data-mech-service-status role="status" tabindex="-1"></p>
+          </div>
+          <button type="button" class="secondary" data-mech-repair disabled>Repair mech</button>
+        </div>
+      </template>
       <div id="cover" class="cover" hidden>
         <section
           id="settings"
@@ -516,6 +529,7 @@
         >
           <h2 id="upgrade-title" tabindex="-1">Choose an upgrade</h2>
           <p id="upgrade-caption" class="sheet-caption"></p>
+          <div id="upgrade-service"></div>
           <div id="upgrade-choices" role="group" aria-label="Choose one upgrade"></div>
         </section>
 
