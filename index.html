@@ -10,8 +10,8 @@
     />
     <title>Streetbusters | Municipal Public Works</title>
     <link rel="icon" href="/assets/streetbusters-A67i-xRf.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/assets/index-ChVLAr9t.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BzI3ns2I.css">
+    <script type="module" crossorigin src="/assets/index-D2s2OVpy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ABXXyRFi.css">
   </head>
   <body>
     <canvas id="street" tabindex="-1" aria-label="Streetbusters district"></canvas>
@@ -195,6 +195,10 @@
             <dd>Select a Field Works tool in prep</dd>
           </div>
           <div>
+            <dt><kbd>F</kbd></dt>
+            <dd>Open queued upgrades. Esc saves the choice for later.</dd>
+          </div>
+          <div>
             <dt><kbd>1–3</kbd></dt>
             <dd>Pick a card when offered an upgrade</dd>
           </div>
@@ -231,6 +235,10 @@
           <div data-quick="Swap">
             <dt><b>Nozzle</b></dt>
             <dd>Tap to swap. Change fittings at the Bench in prep.</dd>
+          </div>
+          <div>
+            <dt><b>Upgrades</b></dt>
+            <dd>Tap the yellow triangle to pick one. Later saves your choices.</dd>
           </div>
           <div>
             <dt><b>Field Works</b></dt>
@@ -346,6 +354,20 @@
           <p>Full guide in Pause → Controls</p>
         </aside>
         <section id="dashboard" class="dashboard" aria-label="Mech instruments">
+          <button
+            type="button"
+            id="field-upgrades"
+            aria-keyshortcuts="F"
+            aria-haspopup="dialog"
+            title="Choose an upgrade"
+            hidden
+          >
+            <svg viewBox="0 0 56 48" aria-hidden="true" stroke-linejoin="round">
+              <path d="M28 4 52 44H4Z" fill="#0c1928" stroke="#0c1928" stroke-width="7" />
+              <path d="M28 4 52 44H4Z" fill="none" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <kbd>F</kbd><small>Tap</small><span></span>
+          </button>
           <button type="button" id="open-bench" aria-haspopup="dialog" aria-controls="bench" hidden>
             <svg
               viewBox="0 0 24 24"
